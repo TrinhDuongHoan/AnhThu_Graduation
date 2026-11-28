@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f8c">
+  <meta name="description" content="Một cột mốc đáng nhớ, một lời mời dành riêng cho bạn. Cùng Anh Thư lưu lại những khoảnh khắc trong ngày tốt nghiệp tại Đại học Ngân hàng TP.HCM.">
+  <meta property="og:title" content="Anh Thư · Thiệp mời tốt nghiệp">
+  <meta property="og:description" content="Mong bạn có mặt trong một ngày thật đặc biệt của Thư.">
+  <meta property="og:type" content="website">
+  <title>Anh Thư · Thiệp mời tốt nghiệp</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="cap" viewBox="0 0 64 64"><path d="M5 24 32 11l27 13-27 13L5 24Z"/><path d="M16 31v15c9 7 23 7 32 0V31M57 27v19m0-1-3 8h6l-3-8Z"/></symbol>
+      <symbol id="sparkle" viewBox="0 0 32 32"><path d="m16 2 3.5 10.5L30 16l-10.5 3.5L16 30l-3.5-10.5L2 16l10.5-3.5L16 2Z"/></symbol>
+      <symbol id="flower" viewBox="0 0 64 64"><path d="M32 25C4-10 1 32 25 32 0 57 34 72 32 39c26 30 42-6 7-7 31-25-8-38-7-7Z"/><circle cx="32" cy="32" r="5"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18m-13 4h2m4 0h2m-8 3h2"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><path d="M8 6 9.5 3h5L16 6h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2h4Z"/><circle cx="12" cy="12.5" r="4"/></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 4.8c-2.7-2.7-6.7-1.3-8.7 1.3C10 3.5 6 2.1 3.3 4.8c-4.2 4.5 1.6 10.9 8.7 15.4 7.1-4.5 12.9-10.9 8.7-15.4Z"/></symbol>
+      <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+      <symbol id="botanical" viewBox="0 0 180 300"><path d="M79 292c18-57 4-104 19-159 8-32 28-61 24-114M91 215c-18-21-40-23-63-44m69-30c-19-25-42-34-57-55m65 18c26-11 44-30 52-48M85 255c31-13 50-30 62-53"/><path d="M92 219c-39 0-62-18-68-51 34 2 56 20 68 51Zm6-75C62 137 43 117 39 84c33 8 53 28 59 60Zm7-36c4-30 21-48 53-54-7 30-25 48-53 54Zm-20 149c7-30 26-49 63-57-8 34-28 53-63 57Zm35-197c-20-17-26-37-17-58 22 13 27 32 17 58Z"/></symbol>
+    </defs>
+  </svg>
+
+  <dialog class="welcome" id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-content">
+      <p class="eyebrow">ANH THƯ · THIỆP MỜI TỐT NGHIỆP</p>
+      <h2 id="welcome-title">Một lời mời nhỏ,<br><em>gửi người thương mến.</em></h2>
+      <p class="welcome-guest">Thân gửi <span data-guest-name>Bạn</span></p>
+      <button class="envelope" id="open-invitation" aria-label="Mở thiệp mời tốt nghiệp của Anh Thư">
+        <span class="envelope-card"><svg class="icon"><use href="#cap"/></svg><span>Anh Thư</span></span>
+        <span class="envelope-back"></span><span class="envelope-flap"></span>
+        <span class="envelope-front"></span><span class="seal">AT</span>
+      </button>
+      <p class="open-hint">Chạm vào phong bì để mở thiệp</p>
+      <span class="welcome-signature">Gửi bạn, với thật nhiều yêu thương.</span>
+    </div>
+  </dialog>
+
+  <header class="site-header">
+    <a class="header-brand" href="#home" aria-label="Anh Thư, về đầu trang"><span class="wordmark">at<span>✦</span></span><span class="brand-caption">ANH THƯ<span>GRADUATION INVITATION</span></span></a>
+    <nav aria-label="Điều hướng chính"><a href="#invitation">Lời mời</a><a href="#details">Buổi lễ</a><a href="#memories">Kỷ niệm</a></nav>
+    <a href="#rsvp" class="header-rsvp">Hẹn gặp bạn nhé <svg class="icon"><use href="#heart"/></svg></a>
+  </header>
+
+  <main id="home">
+    <section class="hero section-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="tiny-line"></span> LỄ TỐT NGHIỆP · <span data-cohort>K38</span></p>
+        <h1 id="hero-title"><span class="hero-title-prefix">Một chặng đường mới của</span><span class="hero-name" data-short-name>Anh Thư</span><span class="hero-title-suffix">Ngàn kỷ niệm. <em>Một ngày có bạn.</em></span></h1>
+        <p class="hero-intro">Có những khoảnh khắc chỉ đến một lần.<br>Thư mong được cùng bạn lưu giữ ngày đặc biệt ấy.</p>
+        <div class="hero-date-row"><svg class="icon"><use href="#calendar"/></svg><time data-event-compact datetime="2027-01-10T13:30:00+07:00">Chủ nhật · 10.01.2027</time><span class="hero-date-dot" aria-hidden="true">·</span><span data-event-hours>13:30 – 16:30</span></div>
+        <a class="button primary" href="#details"><svg class="icon"><use href="#calendar"/></svg> Mình hẹn nhau nhé</a>
+        <div class="hero-signature"><span>Thân mời,</span><strong data-guest-name>Bạn</strong></div>
+      </div>
+      <div class="hero-art" aria-label="Minh họa kỷ niệm tốt nghiệp, sẽ được thay bằng ảnh Anh Thư">
+        <div class="art-backdrop" aria-hidden="true"></div>
+        <svg class="hero-botanical botanical" aria-hidden="true"><use href="#botanical"/></svg>
+        <span class="art-orbit" aria-hidden="true"></span>
+        <svg class="art-sparkle sparkle-one" aria-hidden="true"><use href="#sparkle"/></svg>
+        <div class="portrait-card">
+          <div class="portrait-visual" id="portrait-visual">
+            <span class="portrait-word">a beautiful<br><em>new beginning.</em></span>
+            <div class="cap-illustration"><svg viewBox="0 0 240 210" role="img" aria-label="Mũ tốt nghiệp xanh dương"><ellipse cx="120" cy="181" rx="77" ry="12" fill="#163c87" opacity=".09"/><path d="M58 88v55q62 47 124 0V88" fill="#2050a0"/><path d="m120 26 105 50-105 51L15 76Z" fill="#3568bd"/><path d="m120 26 105 50-105 23L15 76Z" fill="#427cdb"/><path d="m120 76 76 16v58" fill="none" stroke="#e6c381" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="76" r="6" fill="#eed3a1"/><path d="m196 144-8 25h16Z" fill="#e6c381"/><path d="M61 138q59 43 118 0" fill="none" stroke="#5083d3" stroke-width="3"/></svg></div>
+            <span class="portrait-year">ĐẠI HỌC NGÂN HÀNG TP.HCM · <span data-cohort>K38</span></span>
+          </div>
+          <div class="portrait-caption"><span>Nguyễn Huỳnh <em>Anh Thư</em></span><svg class="icon"><use href="#heart"/></svg></div>
+        </div>
+        <div class="cohort-stamp"><span>PROUD TO BE</span><svg class="icon"><use href="#cap"/></svg><strong>A GRADUATE</strong></div>
+        <div class="art-date-card"><span>HẸN BẠN VÀO</span><strong data-event-numeric>10.01.2027</strong><span data-event-hours>13:30 – 16:30</span></div>
+        <div class="art-note">Và rồi, chúng mình<br>cũng lớn lên…<span aria-hidden="true">♡</span></div>
+        <svg class="art-flower" aria-hidden="true"><use href="#flower"/></svg>
+      </div>
+      <a class="scroll-note" href="#invitation">CÒN NHIỀU ĐIỀU MUỐN KỂ VỚI BẠN <span aria-hidden="true">⌄</span></a>
+    </section>
+
+    <div class="ribbon" aria-hidden="true"><span>MỘT CHẶNG ĐƯỜNG ĐÁNG NHỚ</span>✦<span>MỘT KHỞI ĐẦU THẬT ĐẸP</span>✦<span>CÙNG NHỮNG NGƯỜI THƯƠNG MẾN</span></div>
+
+    <section class="invitation-section section-width reveal" id="invitation" aria-labelledby="invitation-title">
+      <div class="letter-heading"><p class="eyebrow">ĐÔI ĐIỀU MUỐN GỬI</p><h2 id="invitation-title">Một cột mốc mới,<br><em>một lời cảm ơn.</em></h2><p class="letter-caption">Vì hành trình này đẹp hơn<br>khi có những người như bạn.</p><svg class="letter-botanical botanical" aria-hidden="true"><use href="#botanical"/></svg></div>
+      <div class="letter-body">
+        <div class="letter-paper-header"><span>MỘT LÁ THƯ TỪ THƯ</span><svg class="icon"><use href="#heart"/></svg></div>
+        <p class="letter-salutation">Bạn thân mến,</p>
+        <p id="invitation-copy">Có những hành trình khép lại để mở ra một chặng đường mới. Sau những năm tháng học tập, những lần cố gắng và biết bao kỷ niệm, Thư sắp chạm tới một cột mốc thật đặc biệt: ngày tốt nghiệp. Thư rất mong có bạn ở đó, cùng lưu lại một tấm hình, chia sẻ một nụ cười và làm ngày này trở nên trọn vẹn hơn.</p>
+        <p>Cảm ơn bạn vì đã là một phần trong hành trình của Thư. Hẹn gặp bạn trong ngày đặc biệt ấy nhé!</p>
+        <div class="letter-closing"><span>Với thật nhiều yêu thương,</span><span class="letter-signature" data-short-name>Anh Thư</span></div>
+      </div>
+    </section>
+
+    <section class="details-section" id="details" aria-labelledby="details-title">
+      <div class="section-width reveal">
+        <div class="section-heading"><p class="eyebrow">ĐÁNH DẤU MỘT NGÀY ĐẶC BIỆT</p><h2 id="details-title">Mình có hẹn <em>với nhau.</em></h2><p>Một bó hoa, một nụ cười và thật nhiều tấm hình xinh.</p></div>
+        <div class="event-ticket">
+          <div class="ticket-main">
+            <div class="ticket-top"><span class="eyebrow">LỄ TỐT NGHIỆP</span><svg class="icon"><use href="#cap"/></svg></div>
+            <h3 data-full-name>Nguyễn Huỳnh Anh Thư</h3>
+            <p data-university>Đại học Ngân hàng TP.HCM</p>
+            <div class="study-details"><span data-major>Hệ thống Thông tin Quản lý</span><span class="cohort-label" data-cohort>K38</span></div>
+            <div class="ticket-divider"></div>
+            <div class="event-info"><svg class="icon"><use href="#calendar"/></svg><div><span class="info-label">NGÀY & GIỜ</span><strong id="event-date">Chủ nhật, 10/01/2027</strong><p id="event-time">13:30 – 16:30 · Giờ Việt Nam</p><p id="photo-time" hidden></p></div></div>
+            <div class="event-info"><svg class="icon"><use href="#pin"/></svg><div><span class="info-label">ĐỊA ĐIỂM</span><strong data-university>Đại học Ngân hàng TP.HCM</strong><p data-address>56 Hoàng Diệu 2, phường Thủ Đức, TP.HCM</p></div></div>
+            <div class="venue-map">
+              <iframe id="venue-map" title="Google Maps · Trường Đại học Ngân hàng Thành phố Hồ Chí Minh, 56 Hoàng Diệu 2" src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ng%C3%A2n%20h%C3%A0ng%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%2056%20Ho%C3%A0ng%20Di%E1%BB%87u%202%2C%20Th%E1%BB%A7%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%20Vi%E1%BB%87t%20Nam&amp;output=embed&amp;z=17&amp;hl=vi" width="600" height="240" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <div class="ticket-actions"><a id="map-link" class="button primary" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ng%C3%A2n%20h%C3%A0ng%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%2056%20Ho%C3%A0ng%20Di%E1%BB%87u%202%2C%20Th%E1%BB%A7%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%20Vi%E1%BB%87t%20Nam" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg> Chỉ đường</a><button id="save-calendar" class="button secondary" disabled aria-describedby="calendar-note"><svg class="icon"><use href="#calendar"/></svg> Lưu vào lịch</button></div>
+            <p class="small-note" id="calendar-note">Lưu lịch sẽ mở khi có ngày giờ chính thức.</p>
+          </div>
+          <div class="ticket-stub">
+            <svg class="stub-botanical botanical" aria-hidden="true"><use href="#botanical"/></svg>
+            <span class="eyebrow">NGÀY MÌNH CÓ HẸN</span>
+            <section class="month-calendar" id="month-calendar" aria-labelledby="month-calendar-title">
+              <div class="month-calendar-heading"><h3 id="month-calendar-title">Tháng <span data-event-month>01</span></h3><span class="month-calendar-year" data-event-year>2027</span></div>
+              <table class="month-calendar-table">
+                <caption class="visually-hidden" id="month-calendar-caption">Lịch tháng 01 năm 2027, lễ tốt nghiệp vào Chủ nhật ngày 10.</caption>
+                <thead><tr><th scope="col"><abbr title="Thứ Hai">T2</abbr></th><th scope="col"><abbr title="Thứ Ba">T3</abbr></th><th scope="col"><abbr title="Thứ Tư">T4</abbr></th><th scope="col"><abbr title="Thứ Năm">T5</abbr></th><th scope="col"><abbr title="Thứ Sáu">T6</abbr></th><th scope="col"><abbr title="Thứ Bảy">T7</abbr></th><th scope="col"><abbr title="Chủ nhật">CN</abbr></th></tr></thead>
+                <tbody id="month-calendar-days">
+                  <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+                  <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="calendar-event"><time datetime="2027-01-10" aria-label="Ngày 10 tháng 1 năm 2027, lễ tốt nghiệp">10</time><span class="calendar-heart" aria-hidden="true">♥</span></td></tr>
+                  <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+                  <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+                  <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+                </tbody>
+              </table>
+              <div class="month-calendar-note" id="month-calendar-note"><span aria-hidden="true">♥</span><p><strong>Ngày <span data-event-day>10</span> · Lễ tốt nghiệp</strong><span data-event-hours>13:30 – 16:30</span></p></div>
+            </section>
+            <span class="stub-rule" aria-hidden="true"></span>
+            <svg class="stub-cap icon" aria-hidden="true"><use href="#cap"/></svg>
+            <p class="stub-message">Một ngày để nhớ.<br>Một khởi đầu để thương.</p>
+            <span class="stub-number">ANH THƯ · <span data-cohort>K38</span></span>
+          </div>
+        </div>
+        <div class="countdown-wrap"><p id="countdown-label">ĐẾM NGƯỢC ĐẾN NGÀY CHÚNG MÌNH GẶP NHAU</p><div class="countdown" role="timer" aria-label="Đếm ngược đến lễ tốt nghiệp"><div><strong id="days">--</strong><span>Ngày</span></div><b>:</b><div><strong id="hours">--</strong><span>Giờ</span></div><b>:</b><div><strong id="minutes">--</strong><span>Phút</span></div><b>:</b><div><strong id="seconds">--</strong><span>Giây</span></div></div><span class="small-note" id="countdown-note">Một ngày đặc biệt đang được chuẩn bị. Bạn chờ Thư thêm chút nhé!</span></div>
+      </div>
+    </section>
+
+    <section class="memories-section section-width reveal" id="memories" aria-labelledby="memories-title"><div class="section-heading"><p class="eyebrow">NHỮNG ĐIỀU MÌNH SẼ NHỚ</p><h2 id="memories-title">Gói ghém một thời <em>thanh xuân.</em></h2><p>Mỗi khoảnh khắc là một mảnh ghép của hành trình.</p></div><div class="memories-grid" id="gallery"><figure class="memory-card"><div class="memory-visual memory-books"><span class="book book-one"></span><span class="book book-two"></span><span class="book book-three"></span><svg class="memory-sparkle" aria-hidden="true"><use href="#sparkle"/></svg></div><figcaption>Những ngày miệt mài <span>♡</span></figcaption></figure><figure class="memory-card"><div class="memory-visual memory-flower"><svg aria-hidden="true"><use href="#flower"/></svg><span class="little-star">✦</span></div><figcaption>Những người thương mến <span>♡</span></figcaption></figure><figure class="memory-card"><div class="memory-visual memory-cap"><svg aria-hidden="true"><use href="#cap"/></svg><span class="little-star">✧</span></div><figcaption>Và một khởi đầu mới <span>♡</span></figcaption></figure></div><p class="gallery-note"><svg class="icon"><use href="#camera"/></svg> Những khung hình thật sẽ sớm xuất hiện ở đây.</p></section>
+
+    <section class="rsvp-section" id="rsvp" aria-labelledby="rsvp-title"><svg class="rsvp-botanical botanical" aria-hidden="true"><use href="#botanical"/></svg><div class="rsvp-content reveal"><svg class="rsvp-sparkle" aria-hidden="true"><use href="#sparkle"/></svg><p class="eyebrow">NIỀM VUI SẼ TRỌN VẸN HƠN KHI CÓ BẠN</p><h2 id="rsvp-title">Hẹn gặp bạn<br><em>trong ngày ấy.</em></h2><p>Báo Thư biết để mình cùng hẹn nhau,<br>và để dành một cái ôm thật ấm nhé.</p><a class="button rsvp-button" id="rsvp-link" role="link" aria-disabled="true" aria-describedby="rsvp-note"><svg class="icon"><use href="#heart"/></svg> Xác nhận tham dự</a><p id="rsvp-note" class="rsvp-note">Thư sẽ gửi link xác nhận sớm. Bạn quay lại sau nhé!</p><div class="rsvp-divider"></div><span class="closing-note">Sự có mặt của bạn là món quà đẹp nhất.</span><strong class="closing-signature" data-short-name>Anh Thư</strong></div></section>
+  </main>
+  <footer><a class="wordmark" href="#home" aria-label="Anh Thư, về đầu trang">at<span>✦</span></a><p>Một dấu chấm nhỏ. Một khởi đầu thật lớn.</p><span>MADE WITH LOVE <svg class="icon"><use href="#heart"/></svg></span></footer>
+  <button class="music-toggle" id="music-toggle" aria-label="Bật nhạc nền" aria-pressed="false"><svg class="icon"><use href="#music"/></svg><span id="music-label">Bật nhạc</span></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript-note">Bật JavaScript để mở nhạc, xem đếm ngược và lưu lịch. Bạn vẫn có thể đọc thiệp và xem chỉ đường.</p></noscript>
+</body>
+</html>
