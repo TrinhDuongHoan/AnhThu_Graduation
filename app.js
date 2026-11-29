@@ -39,7 +39,7 @@ function safeImageUrl(value) {
 const portraitUrl = safeImageUrl(config.portrait);
 if (portraitUrl) {
   const image = new Image();
-  image.alt = `Ảnh tốt nghiệp của ${config.fullName}`;
+  image.alt = `Ảnh chân dung của ${config.fullName}`;
   image.addEventListener('load', () => {
     $('#portrait-visual').replaceChildren(image);
     $('.hero-art').setAttribute('aria-label', image.alt);
@@ -58,7 +58,8 @@ galleryPhotos.slice(0, 3).forEach((photo, index) => {
   image.decoding = 'async';
   image.addEventListener('load', () => {
     card.querySelector('.memory-visual').replaceChildren(image);
-    card.querySelector('figcaption').textContent = photo.alt || 'Một khoảnh khắc đáng nhớ';
+    card.classList.add('has-photo');
+    card.querySelector('figcaption').textContent = photo.caption || photo.alt || 'Một khoảnh khắc đáng nhớ';
     loadedPhotos += 1;
     $('.gallery-note').textContent = loadedPhotos === 3
       ? 'Những mảnh ghép nhỏ, những kỷ niệm thật to.'
@@ -169,7 +170,8 @@ function updateCountdown() {
 updateCountdown();
 if (hasDate) setInterval(() => { if (!document.hidden) updateCountdown(); }, 1000);
 
-// Google Form opens directly: no RSVP data is stored by this website.
+// Native fields post to the existing Google Form. Its real response is shown
+// in a visible iframe; iframe load is never treated as proof of successful saving.
 function googleFormUrl(value) {
   try {
     const url = new URL(value);
@@ -178,14 +180,75 @@ function googleFormUrl(value) {
   } catch { return null; }
 }
 const formUrl = googleFormUrl(config.googleFormUrl);
+const rsvpForm = $('#rsvp-form');
+const rsvpName = $('#rsvp-name');
+const rsvpSubmit = $('#rsvp-submit');
+const rsvpResult = $('#rsvp-result');
+const rsvpResponse = $('#rsvp-response');
+const rsvpStatus = $('#rsvp-status');
+let awaitingRsvp = false;
+let rsvpTimeout;
+rsvpName.value = guestName;
 if (formUrl) {
   const rsvp = $('#rsvp-link');
   rsvp.href = formUrl;
   rsvp.target = '_blank';
   rsvp.rel = 'noopener noreferrer';
-  rsvp.removeAttribute('aria-disabled');
-  $('#rsvp-note').textContent = 'Xác nhận qua Google Form · Chỉ mất một chút thôi.';
+  const url = new URL(formUrl);
+  if (url.hostname === 'docs.google.com' && /^\/forms\/d\/e\/[^/]+\/viewform$/.test(url.pathname)) {
+    url.pathname = url.pathname.replace(/\/viewform$/, '/formResponse');
+    url.search = '?embedded=true';
+    rsvpForm.action = url.href;
+    rsvpForm.target = 'rsvp-response';
+  } else {
+    rsvpSubmit.disabled = true;
+    rsvpStatus.textContent = 'Bạn mở phiếu xác nhận bên dưới để gửi phản hồi nhé.';
+  }
+} else {
+  rsvpSubmit.disabled = true;
+  $('#rsvp-link').removeAttribute('href');
+  rsvpStatus.textContent = 'Thư sẽ mở phần xác nhận tham dự sớm nhé.';
 }
+rsvpName.addEventListener('input', () => rsvpName.setCustomValidity(''));
+rsvpForm.addEventListener('submit', (event) => {
+  if (awaitingRsvp || rsvpSubmit.disabled) { event.preventDefault(); return; }
+  rsvpName.value = rsvpName.value.trim();
+  if (!rsvpName.value) {
+    event.preventDefault();
+    rsvpName.setCustomValidity('Bạn điền tên để Thư biết ai đang gửi lời hẹn nhé.');
+    rsvpName.reportValidity();
+    return;
+  }
+  awaitingRsvp = true;
+  rsvpSubmit.disabled = true;
+  rsvpForm.hidden = true;
+  rsvpResult.hidden = false;
+  rsvpResult.setAttribute('aria-busy', 'true');
+  rsvpStatus.textContent = 'Đang gửi lời hẹn của bạn…';
+  rsvpTimeout = setTimeout(() => {
+    rsvpStatus.textContent = 'Nếu chưa thấy thông báo, bạn có thể mở phiếu xác nhận riêng bên dưới nhé.';
+    rsvpResult.removeAttribute('aria-busy');
+  }, 20000);
+  // Let the browser perform a regular HTML form POST, including validation.
+});
+rsvpResponse.addEventListener('load', () => {
+  if (!awaitingRsvp) return;
+  clearTimeout(rsvpTimeout);
+  rsvpResult.removeAttribute('aria-busy');
+  rsvpStatus.textContent = '';
+  // Google displays either confirmation or validation errors inside this frame.
+});
+$('#rsvp-back').addEventListener('click', () => {
+  clearTimeout(rsvpTimeout);
+  awaitingRsvp = false;
+  rsvpSubmit.disabled = false;
+  rsvpForm.hidden = false;
+  rsvpResult.hidden = true;
+  rsvpResponse.src = 'about:blank';
+  rsvpResult.removeAttribute('aria-busy');
+  rsvpStatus.textContent = '';
+  rsvpName.focus();
+});
 
 // Calendar times are serialized in UTC so calendar apps use the correct local time.
 function escapeICS(value) {

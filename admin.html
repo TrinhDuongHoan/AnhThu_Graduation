@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d79">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tạo link mời · Anh Thư</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="header-brand" href="index.html" aria-label="Xem thiệp mời của Anh Thư"><span class="wordmark">at<span>✦</span></span><span class="brand-caption">ANH THƯ<span>GRADUATION INVITATION</span></span></a>
+    <div class="admin-header-actions"><a class="button secondary" href="index.html" target="_blank" rel="noopener noreferrer">Xem thiệp</a><button id="lock-admin" class="button secondary admin-lock-button" type="button" hidden>Khóa trang</button></div>
+  </header>
+  <main id="admin-access" class="admin-access-screen">
+    <section class="admin-card admin-access-card" aria-labelledby="access-title">
+      <p class="eyebrow">GÓC NHỎ CỦA THƯ</p>
+      <h1 id="access-title">Một chiếc mã nhỏ,<br><em>mở góc riêng của Thư.</em></h1>
+      <p class="access-intro">Nhập mã truy cập để mở công cụ tạo link mời.</p>
+      <form id="admin-access-form" class="link-form">
+        <div class="admin-field">
+          <label for="admin-access-code">Mã truy cập</label>
+          <input id="admin-access-code" type="password" placeholder="Nhập mã của bạn" autocomplete="off" maxlength="128" required autofocus aria-describedby="access-error">
+          <label class="access-show-code"><input id="show-access-code" type="checkbox"> Hiện mã</label>
+        </div>
+        <p id="access-error" class="access-error" role="alert"></p>
+        <button class="button primary generate-button" type="submit">Mở trang tạo link</button>
+      </form>
+      <noscript><p class="admin-help">Bạn bật JavaScript trong trình duyệt để nhập mã và tạo link mời nhé.</p></noscript>
+    </section>
+  </main>
+  <main id="admin-content" class="admin-main" hidden inert>
+    <section class="admin-intro" aria-labelledby="admin-title">
+      <p class="eyebrow">GÓC NHỎ CỦA THƯ</p>
+      <h1 id="admin-title">Một lời mời,<br><em>dành riêng<br>cho từng người.</em></h1>
+      <p>Nhập tên người bạn muốn mời, tạo một chiếc link riêng và gửi cùng lời nhắn yêu thương.</p>
+      <div class="guest-preview" aria-label="Xem trước tên người nhận trên thiệp">
+        <svg viewBox="0 0 64 64" class="preview-cap" aria-hidden="true"><path d="M5 24 32 11l27 13-27 13L5 24Z"/><path d="M16 31v15c9 7 23 7 32 0V31M57 27v19"/></svg>
+        <p>THIỆP MỜI TỐT NGHIỆP</p>
+        <span>Thân mời,</span>
+        <strong id="guest-preview-name">Người bạn thương mến</strong>
+        <div class="preview-divider" aria-hidden="true">✦</div>
+        <span id="preview-host">Anh Thư</span>
+      </div>
+    </section>
+    <section class="admin-card" aria-labelledby="generator-title">
+      <div class="admin-card-heading"><span class="eyebrow">CÁ NHÂN HÓA THIỆP MỜI</span><h2 id="generator-title">Tạo link cho khách</h2></div>
+      <form id="link-form" class="link-form">
+        <div class="admin-field">
+          <label for="invitation-base">Địa chỉ website thiệp mời</label>
+          <input id="invitation-base" name="website" type="url" inputmode="url" placeholder="https://ten-website-cua-ban/index.html" aria-describedby="base-help" required>
+          <p id="base-help" class="admin-help">Dùng địa chỉ trang thiệp chính. Trang sẽ nhớ địa chỉ này trên trình duyệt của bạn.</p>
+        </div>
+        <div class="admin-field">
+          <label for="guest-name">Tên người được mời</label>
+          <input id="guest-name" name="guest" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" maxlength="150" autocomplete="off" aria-describedby="guest-help" required>
+          <p id="guest-help" class="admin-help">Tên này sẽ hiện ở lời mời, lời chào và được điền sẵn trong phần xác nhận tham dự.</p>
+        </div>
+        <button class="button primary generate-button" type="submit">Tạo link mời riêng <span aria-hidden="true">✦</span></button>
+      </form>
+      <div id="link-result" class="link-result" hidden>
+        <label for="invitation-link">Link mời của <strong id="result-guest-name"></strong></label>
+        <input id="invitation-link" type="text" readonly spellcheck="false" aria-describedby="share-note">
+        <p id="share-note" class="admin-help"></p>
+        <div class="result-actions">
+          <button id="copy-link" class="button primary" type="button">Sao chép link</button>
+          <a id="preview-link" class="button secondary" target="_blank" rel="noopener noreferrer">Mở thiệp xem trước</a>
+        </div>
+        <button id="next-guest" class="next-guest" type="button">Tạo cho người khác</button>
+      </div>
+      <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      <noscript><p class="admin-help">Bật JavaScript trong trình duyệt để tạo link mời.</p></noscript>
+    </section>
+  </main>
+  <footer id="admin-footer" class="admin-footer" hidden><p>Mỗi người một chiếc thiệp. Mỗi lời mời một chút yêu thương.</p></footer>
+</body>
+</html>

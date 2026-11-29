@@ -14,6 +14,12 @@ python3 -m http.server 8080
 
 Truy cập `http://localhost:8080`. Dừng server bằng Ctrl+C.
 
+## Chuẩn bị bản đưa lên mạng
+
+Chạy `node scripts/build-static.mjs` để tạo thư mục `dist/`, gồm thiệp, trang admin, JavaScript, CSS và ảnh. Chỉ triển khai nội dung thư mục này; không cần máy chủ Python hay cài thư viện. Cấu hình Sites nằm trong `.openai/hosting.json`; giữ nguyên `project_id` khi cập nhật lần sau.
+
+`siteUrl` trong `config.js` chứa địa chỉ website online. Trang admin tự dùng địa chỉ này, kể cả khi bạn mở admin trên máy; địa chỉ localhost cũ đã nhớ sẽ không thay thế địa chỉ online. Nếu đổi tên miền, cập nhật `siteUrl` và các thẻ URL/ảnh chia sẻ trong `index.html`, rồi tạo lại bản `dist/`.
+
 ## Nội dung đã thiết lập
 
 - Nguyễn Huỳnh Anh Thư · Đại học Ngân hàng TP.HCM.
@@ -21,9 +27,23 @@ Truy cập `http://localhost:8080`. Dừng server bằng Ctrl+C.
 - Chủ nhật 10/01/2027, 13:30–16:30 (UTC+7).
 - 56 Hoàng Diệu 2, phường Thủ Đức, TP.HCM.
 - Phong bì mở thiệp; icon tốt nghiệp; tờ lịch tháng 01/2027 khoanh ngày 10; đếm ngược; Google Maps; tải lịch `.ics` với nhắc trước một ngày; nhạc nhẹ tự tạo chỉ phát khi bấm nút; giao diện điện thoại. Tờ lịch tự đổi tháng và ngày đánh dấu theo `eventStart`, dùng giờ Việt Nam.
-- Giờ chụp ảnh và Google Form đang chờ bổ sung. Nút xác nhận chưa hoạt động khi chưa có Form; website không giả lập việc gửi phản hồi.
+- Có mẫu xác nhận trực tiếp trên thiệp: tên khách (điền sẵn từ link mời), Có/Không tham dự và lời nhắn. Phản hồi được gửi về Google Form mới đã cung cấp. Giờ chụp ảnh đang chờ bổ sung.
 
 ## Gửi thiệp có tên từng người
+
+Mở **`admin.html`** (hoặc `http://localhost:8080/admin.html`), nhập mã **`AnhThu2027`** để vào trang tạo link:
+
+1. Kiểm tra ô địa chỉ website thiệp mời; mặc định tự lấy `index.html` cùng thư mục. Khi đưa lên mạng, điền địa chỉ công khai để gửi cho khách.
+2. Nhập tên khách. Phần xem trước sẽ hiện tên đó.
+3. Bấm **Tạo link mời riêng**, rồi **Sao chép link** hoặc **Mở thiệp xem trước**. Bấm **Tạo cho người khác** để tiếp tục.
+
+Trang tự mã hóa tên tiếng Việt và ký tự đặc biệt; link `file:`, localhost hoặc mạng nội bộ có lời nhắc vì không dùng được cho khách trên Internet. Khi trình duyệt không cho sao chép tự động, link sẽ được chọn sẵn để bạn sao chép thủ công. Chỉ địa chỉ website được nhớ trên trình duyệt; tên khách không được lưu thành danh sách.
+
+Trang có màn hình nhập mã chạy hoàn toàn trên trình duyệt, không cần server hay cài thêm thư viện. Đổi mã bằng cách sửa `ADMIN_ACCESS_CODE` ở đầu `admin.js`. Mã phân biệt chữ hoa/chữ thường; mỗi lần tải lại trang cần nhập mã. Nút **Khóa trang** ẩn công cụ, xóa tên/link vừa tạo và trở về màn hình nhập mã.
+
+Đây chỉ là **khóa giao diện**, không phải xác thực bảo mật: mã và các file đều nằm ở phía trình duyệt, người biết kỹ thuật có thể xem mã nguồn hoặc vượt qua màn hình khóa. Không dùng lớp khóa này để bảo vệ dữ liệu nhạy cảm. Không có liên kết tới trang admin trong thiệp dành cho khách.
+
+Nếu muốn tạo link thủ công:
 
 Thêm `?to=` cùng tên khách vào cuối địa chỉ website. Ví dụ, khi xem trên máy:
 
@@ -49,11 +69,17 @@ photoTime: '', // Điền sau, ví dụ '13:00 · Hẹn chụp ảnh tại sân 
 googleFormUrl: '', // Dán link công khai dành cho người điền Form.
 ```
 
-Tạo Google Form trong tài khoản của bạn và dán link `https://forms.gle/...` hoặc `https://docs.google.com/forms/...` vào `googleFormUrl`. Nút xác nhận sẽ tự mở Form ở tab mới. Để bạn bè ngoài trường điền được, kiểm tra cài đặt quyền truy cập của Form.
+Mẫu xác nhận trên thiệp đã nối với ba câu hỏi của Google Form mới: tên (bắt buộc), tham dự Có/Không (bắt buộc) và lời nhắn (không bắt buộc). Hai lựa chọn gửi đúng giá trị `Có, mình sẽ đến ♡` và `Không thể tham dự`. Câu người đi cùng đã được bỏ theo Form mới.
 
-Gợi ý câu hỏi: Họ tên; bạn có tham dự được không; số người đi cùng; lời nhắn cho Thư. Có thể liên kết Form với Google Sheets trong thẻ Câu trả lời của Google Forms.
+Website gửi bằng HTML POST trực tiếp đến Google Form và hiển thị trang phản hồi của Google trong khung ngay trên thiệp. Không cần backend và không lưu phản hồi trong trình duyệt. Sự kiện tải khung không được coi là xác nhận đã lưu: người điền xem thông báo thật của Google; nếu mạng hoặc khung bị chặn, dùng liên kết mở phiếu riêng. Không có JavaScript, mẫu vẫn gửi và chuyển sang trang phản hồi của Google.
+
+Link `googleFormUrl` phải là link dài `https://docs.google.com/forms/d/e/.../viewform` để mẫu trên thiệp gửi trực tiếp; link rút gọn chỉ dùng cho nút mở riêng. Nếu thay Form, tạo lại câu hỏi hoặc đổi giá trị lựa chọn, cần cập nhật `name="entry.…"` và `value` của các ô tương ứng trong `index.html`; chỉ đổi link không đủ. Ánh xạ hiện tại: tên `entry.1141095261`, tham dự `entry.1071736360`, lời nhắn `entry.721703366`.
+
+Để bạn bè ngoài trường điền được, kiểm tra quyền truy cập của Form. Có thể liên kết Form với Google Sheets trong thẻ Câu trả lời của Google Forms để xem phản hồi tập trung.
 
 ## Thay icon bằng ảnh thật
+
+Đã gắn `assets/avt.jpg` làm ảnh chính và `assets/bar1.jpg`, `assets/bar2.jpg`, `assets/bar3.jpg` vào album. Khung album dùng tỷ lệ dọc 3:4 để giữ trọn ảnh. Trường `alt` mô tả ảnh cho trình đọc màn hình; `caption` là lời chú thích dưới ảnh.
 
 Chép ảnh vào `assets/`, sau đó sửa cấu hình:
 
