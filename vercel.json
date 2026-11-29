@@ -4,5 +4,12 @@
   "installCommand": "",
   "buildCommand": "node scripts/build-static.mjs",
   "outputDirectory": "dist",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/admin.html", "destination": "/admin", "permanent": true },
+    { "source": "/admin/", "destination": "/admin", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
 }

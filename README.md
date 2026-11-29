@@ -30,6 +30,8 @@ Chạy `node scripts/build-static.mjs` để tạo thư mục `dist/`, gồm thi
 - Install Command: **để trống / bỏ qua**.
 - Root Directory: thư mục chứa `vercel.json`; nếu repository gồm nhiều dự án, chọn `AnhThu_Graduation`.
 
+Trang quản trị trên Vercel dùng đường dẫn **`/admin`**. Đường dẫn cũ `/admin.html` tự chuyển sang `/admin`; file mã nguồn vẫn là `admin.html`. Khi mở file trên máy hoặc dùng `python3 -m http.server`, tiếp tục mở `admin.html` vì máy chủ tĩnh đó không đọc quy tắc định tuyến của Vercel.
+
 Có thể kết nối Vercel với repository GitHub để triển khai. Nếu muốn giữ riêng để xem trước, bật **Vercel Authentication** cho deployment trong phần Deployment Protection trước khi chia sẻ. Chỉ mở công khai cho khách khi bạn muốn.
 
 Khi build trên Vercel, script tự đặt URL trong bản `dist/` theo `VERCEL_URL` cho bản preview hoặc `VERCEL_PROJECT_PRODUCTION_URL` cho production. Có thể đặt biến `SITE_URL` để dùng tên miền riêng. Các thay đổi URL chỉ áp dụng cho bản build, không sửa `config.js` gốc. Trang admin đang xem online mặc định tạo link theo chính tên miền đang mở.
@@ -45,7 +47,7 @@ Khi build trên Vercel, script tự đặt URL trong bản `dist/` theo `VERCEL_
 
 ## Gửi thiệp có tên từng người
 
-Mở **`admin.html`** (hoặc `http://localhost:8080/admin.html`), nhập mã **`AnhThu2027`** để vào trang tạo link:
+Trên website Vercel, mở **`/admin`**; trên máy, mở **`admin.html`** (hoặc `http://localhost:8080/admin.html`). Nhập mã **`AnhThu2027`** để vào trang tạo link:
 
 1. Kiểm tra ô địa chỉ website thiệp mời; mặc định tự lấy `index.html` cùng thư mục. Khi đưa lên mạng, điền địa chỉ công khai để gửi cho khách.
 2. Nhập tên khách. Phần xem trước sẽ hiện tên đó.
