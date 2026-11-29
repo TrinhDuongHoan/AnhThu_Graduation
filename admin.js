@@ -2,7 +2,7 @@
 
 // Mã mở giao diện: thay chuỗi bên dưới để đổi mã. Phân biệt hoa/thường.
 // Đây là khóa giao diện trên trình duyệt, không phải xác thực bảo mật.
-const ADMIN_ACCESS_CODE = 'AnhThu2027';
+const ADMIN_ACCESS_CODE = '14082004';
 
 let adminUnlocked = false;
 const accessScreen = document.querySelector('#admin-access');
