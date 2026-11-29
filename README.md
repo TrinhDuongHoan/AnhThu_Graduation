@@ -20,6 +20,20 @@ Chạy `node scripts/build-static.mjs` để tạo thư mục `dist/`, gồm thi
 
 `siteUrl` trong `config.js` chứa địa chỉ website online. Trang admin tự dùng địa chỉ này, kể cả khi bạn mở admin trên máy; địa chỉ localhost cũ đã nhớ sẽ không thay thế địa chỉ online. Nếu đổi tên miền, cập nhật `siteUrl` và các thẻ URL/ảnh chia sẻ trong `index.html`, rồi tạo lại bản `dist/`.
 
+## Triển khai bằng Vercel
+
+Đã có `vercel.json`, không cần cài thư viện. Khi tạo project trong Vercel, dùng các thiết lập:
+
+- Framework Preset: **Other**.
+- Build Command: **`node scripts/build-static.mjs`**.
+- Output Directory: **`dist`**.
+- Install Command: **để trống / bỏ qua**.
+- Root Directory: thư mục chứa `vercel.json`; nếu repository gồm nhiều dự án, chọn `AnhThu_Graduation`.
+
+Có thể kết nối Vercel với repository GitHub để triển khai. Nếu muốn giữ riêng để xem trước, bật **Vercel Authentication** cho deployment trong phần Deployment Protection trước khi chia sẻ. Chỉ mở công khai cho khách khi bạn muốn.
+
+Khi build trên Vercel, script tự đặt URL trong bản `dist/` theo `VERCEL_URL` cho bản preview hoặc `VERCEL_PROJECT_PRODUCTION_URL` cho production. Có thể đặt biến `SITE_URL` để dùng tên miền riêng. Các thay đổi URL chỉ áp dụng cho bản build, không sửa `config.js` gốc. Trang admin đang xem online mặc định tạo link theo chính tên miền đang mở.
+
 ## Nội dung đã thiết lập
 
 - Nguyễn Huỳnh Anh Thư · Đại học Ngân hàng TP.HCM.

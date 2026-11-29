@@ -61,7 +61,9 @@ defaultBase.search = '';
 defaultBase.hash = '';
 baseInput.value = defaultBase.href;
 try {
-  if (window.INVITATION?.siteUrl) baseInput.value = invitationBase(window.INVITATION.siteUrl).href;
+  // Online, generate links for the host the admin is actually viewing.
+  // A locally opened copy can still use the configured published address.
+  if (isLocalInvitation(defaultBase) && window.INVITATION?.siteUrl) baseInput.value = invitationBase(window.INVITATION.siteUrl).href;
 } catch { /* A valid local preview remains available until the Site URL is set. */ }
 try {
   const savedBase = window.localStorage.getItem(storageKey);
